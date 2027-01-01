@@ -2,11 +2,11 @@
 layout: default
 ---
 <!-- thumbnail -->
-<img src="banner.png">
+<img class="game-banner" src="banner.png" alt="">
 <!-- title -->
-<i style="color: black; font-size: 62px;"> <b>{{page.title}}</b> </i>
+<h1>{{ page.title }}</h1>
 <!-- long description -->
-<div>{{page.long_description}}</div>
+<p>{{ page.long_description }}</p>
 <div class="photo-gallery">
   {% for p in site.static_files %}
     {% if p.path contains page.dir and p.path contains '/photos/'%}

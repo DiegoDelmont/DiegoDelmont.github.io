@@ -1,36 +1,31 @@
 ---
 layout: default
 ---
-<h1>{{ page.title }}</h1>
-<p>{{ page.description }}</p>
+<h1 class="visually-hidden">{{ page.title }}</h1>
 
 {{ content }}
 
-<div class="project_row">
+<div class="project-grid">
   {% for p in site.pages %}
     {% if p.url != page.url and p.url contains page.dir and p.name == "index.md" %}
-      <div class="square">
-        <div>
-          <a href="{{ p.url }}">
-            <img class="project-thmbnl" src="{{ p.url }}banner.png" alt="failed to load thumbnail">
-          </a>
-        </div>
-        <div class="caption">
-          <big><b><a href="{{ p.url }}">{{ p.title | default: p.name }}</a></b></big>, {{ p.year }}
-          <br/>
-          {% if p.from %}
-            <small><big><a target="_blank" href="{{ p.link }}">{{ p.from }}</a></big></small>
-          <br/>
-          {% endif %}
-          {% if p.roles %}
+      <article class="project-card">
+        <a class="project-image" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ p.url }}banner.png" alt="">
+        </a>
+        <h2><a href="{{ p.url }}">{{ p.title }}</a></h2>
+        <p class="project-meta">
+          {{ p.year }}{% if p.from %} | <a target="_blank" href="{{ p.link }}">{{ p.from }}</a>{% endif %}
+        </p>
+        <p>{{ p.description }}</p>
+        {% if p.roles %}
+          <div class="project-roles">
             {% for role in p.roles %}
-              <div class="text-bubble role-{{ role | slugify }}" style="font-size: 14px; color: white;">
-                {{ role }}
-              </div>
+              <span class="text-bubble role-{{ role | slugify }}">{{ role }}</span>
             {% endfor %}
-          {% endif %}
-        </div>
-      </div>
+          </div>
+        {% endif %}
+        <a class="read-more" href="{{ p.url }}" aria-label="Read more about {{ p.title }}">Read More</a>
+      </article>
     {% endif %}
   {% endfor %}
 </div>
