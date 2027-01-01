@@ -13,4 +13,6 @@ sections:
 
   - name: "Personal/School"
     folder: "personal"
+
+published: false
 ---

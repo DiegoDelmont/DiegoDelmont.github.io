@@ -1,5 +1,5 @@
 ---
-title: "Personal Projects"
+title: "Jams/Personal"
 description: These are the games / prototypes I've been a part of during my free time or for classes.
 layout: gallery
 sections:

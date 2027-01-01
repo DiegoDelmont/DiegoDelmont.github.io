@@ -11,18 +11,20 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
     {% include head-custom.html %}
+    <script src="{{ '/assets/js/nav.js' | relative_url }}" defer></script>
   </head>
   <body>
     <a id="skip-to-content" href="#content">Skip to the content.</a>
 
-    <header class="page-header" role="banner">
-      <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
-      <h2 class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</h2>
-      <a href="/" class="btn">About Me</a>
-      <a href="/professional" class="btn">Professional</a>
-      <a href="/personal" class="btn">Personal</a>
-      <a href="/modeling" class="btn">3D Modeling</a>
-      <a href="/ui_ux" class="btn">UI/UX</a>
+    <header class="site-header">
+      <nav aria-label="Main">
+        {% for item in site.data.navigation %}
+          <a href="{{ item.url | relative_url }}"
+            {% if page.url == item.url or item.url != '/' and page.url contains item.url %}class="active"{% endif %}>
+            {{ item.title }}
+          </a>
+        {% endfor %}
+      </nav>
     </header>
 
     <main id="content" class="main-content" role="main">

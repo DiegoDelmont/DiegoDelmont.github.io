@@ -1,5 +1,5 @@
 ---
-layout: about-me
+layout: default
 ---
 
 <h1 style="color: black;"><b> About me </b></h1>
@@ -7,7 +7,7 @@ layout: about-me
 
 <big style="color: black;"><b> Please enjoy and explore! </b></big>
 
-<h2> <a class="underlined" target="_blank" href="/Diego%20Resume%20-%20Mar.%202026.pdf"> My resume </a> </h2>
+<h2> <a class="underlined" target="_blank" href="/resume/"> My resume </a> </h2>
 
 <small> 
 this site was made using Github Pages and Jekyll. <br>
